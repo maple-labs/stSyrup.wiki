@@ -47,12 +47,12 @@ Here is an example of how the vesting schedule is updated after multiple distrib
 
 ![image](https://user-images.githubusercontent.com/15525237/163059811-cc11dccd-3963-4d04-a93e-ed7999bf4124.png)
 
-The first revenue deposit is performed at `t0`, scheduled to vest until `t2` (Period 1, or P1), depicted by the green arrow. On this deposit, the balance change of the contract is depicted by the purple arrow, and the issuance rate (`IR1` in the diagram) is set to `depositAmount / (t2 - t0)`.
+The first deposit is performed at `t0`, scheduled to vest until `t2` (Period 1, or P1), depicted by the green arrow. On this deposit, the balance change of the contract is depicted by the purple arrow, and the issuance rate (`IR1` in the diagram) is set to `depositAmount / (t2 - t0)`.
 
-The second revenue deposit is performed at `t1`, scheduled to vest until `t3` (Period 2, or P2), depicted by the orange arrow. On this deposit, the balance change of the contract is depicted by the purple arrow. Note that this deposit was made during P1. The projected amount that would have been vested in P1 is shown by the dotted green arrow. In order to calculate the new issuance formula, the `totalAssets` are calculated at `t1`, which acts as the y-intercept of the issuance function. The issuance rate (`IR2` in the diagram) is set to `(depositAmount2 + unvestedAmount) / (t3 - t1)`.
+The second deposit is performed at `t1`, scheduled to vest until `t3` (Period 2, or P2), depicted by the orange arrow. On this deposit, the balance change of the contract is depicted by the purple arrow. Note that this deposit was made during P1. The projected amount that would have been vested in P1 is shown by the dotted green arrow. In order to calculate the new issuance formula, the `totalAssets` are calculated at `t1`, which acts as the y-intercept of the issuance function. The issuance rate (`IR2` in the diagram) is set to `(depositAmount2 + unvestedAmount) / (t3 - t1)`.
 
 ### Ownership
-Only the owner of the contract (the Maple DAO or Governor) is permitted to distribute protocol revenue. This is because the vesting algorithm is time-sensitive, and using very large vesting periods when issuing new revenue can cause the vesting schedule to become too diluted.
+Only the owner of the contract (the Maple DAO or Governor) is permitted to distribute protocol rewards. This is because the vesting algorithm is time-sensitive, and using very large vesting periods when issuing new revenue can cause the vesting schedule to become too diluted.
 
 The owner can also be changed to a different address, and this is performed through a 2-way handshake using the `setPendingOwner()` and `acceptOwnership()` functions.
 
@@ -68,9 +68,9 @@ The RDT contract inherits a lot of its basic functionality from Maple's implemen
 
 **NOTE: This implementation does not perform any `address(0)` checks when transferring tokens.**
 
-## Syrup Migration
+## Syrup Conversion
 
-In the future there may be a need to create a new version of the Syrup token contract, and allow bearers of the old token to migrate to the new one. In order to make this process smoother, the stSyrup contract comes equipped with a migration mechanism that allows the underlying staking asset to be replaced with another one. This effectively allows the protocol to update the version of the Syrup token that is being distributed as a reward to stakers, without the users having to perform the migration explicitly on their own.
+In the future there may be a need to create a new version of the Syrup token contract, and allow bearers of the old token to migrate to the new one. In order to make this process smoother, the stSYRUP contract comes equipped with a migration mechanism that allows the underlying staking asset to be replaced with another one. This effectively allows the protocol to update the version of the Syrup token that is being distributed as a reward to stakers, without the users having to perform the migration explicitly on their own.
 
 More information on this migration mechanism can be found [here](https://github.com/maple-labs/xMPL) and [here](https://github.com/maple-labs/mpl-migration).
 
