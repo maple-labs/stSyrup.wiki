@@ -68,7 +68,7 @@ The RDT contract inherits a lot of its basic functionality from Maple's implemen
 
 **NOTE: This implementation does not perform any `address(0)` checks when transferring tokens.**
 
-## Syrup Conversion
+## SYRUP Conversion
 
 In the future there may be a need to create a new version of the Syrup token contract, and allow bearers of the old token to migrate to the new one. In order to make this process smoother, the stSYRUP contract comes equipped with a migration mechanism that allows the underlying staking asset to be replaced with another one. This effectively allows the protocol to update the version of the Syrup token that is being distributed as a reward to stakers, without the users having to perform the migration explicitly on their own.
 
